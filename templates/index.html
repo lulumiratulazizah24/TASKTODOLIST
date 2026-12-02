@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task - To Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <h2>Daily Task</h2>
+            </div>
+
+            <p class="menu-title">MENU UTAMA</p>
+
+            <div class="menu-item active">
+                <span>▦</span> Semua Tugas
+            </div>
+
+            <div class="menu-item">
+                <span>◷</span> Aktivitas Saya
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="profile-circle">D</div>
+                <div>
+                    <strong>Daily User</strong>
+                    <small>Personal Workspace</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <p class="welcome">Selamat Datang 👋</p>
+                    <h1>Daftar Tugas Saya</h1>
+                    <p class="subtitle">Atur kegiatanmu dan selesaikan satu per satu.</p>
+                </div>
+
+                <div class="date-box" id="currentDate"></div>
+            </header>
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <p>Total Tugas</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Belum Selesai</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Selesai</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+            </section>
+
+            <section class="task-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Daftar Kegiatan</h2>
+                        <p>Kelola semua kegiatan harianmu di sini.</p>
+                    </div>
+
+                    <button class="add-button" id="openModal">
+                        + Tambah Tugas
+                    </button>
+                </div>
+
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="pending">Belum Selesai</button>
+                    <button class="filter-btn" data-filter="completed">Selesai</button>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <p class="loading">Memuat tugas...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Modal tambah/edit tugas -->
+    <div class="modal-overlay" id="taskModal">
+
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Tugas Baru</h2>
+                <button class="close-button" id="closeModal">×</button>
+            </div>
+
+            <form id="taskForm">
+
+                <label for="taskTitle">Nama Tugas</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Contoh: Mengerjakan tugas kuliah"
+                    required
+                >
+
+                <label for="taskDescription">Deskripsi</label>
+                <textarea
+                    id="taskDescription"
+                    placeholder="Tuliskan detail kegiatan..."
+                ></textarea>
+
+                <button type="submit" class="save-button">
+                    Simpan Tugas
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
