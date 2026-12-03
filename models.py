@@ -10,9 +10,16 @@ class BaseTask:
 class Task(BaseTask):
     """Class Task mewarisi BaseTask."""
 
-    def __init__(self, title, description="", task_id=None,
-                 is_completed=False, created_at=None):
+    def __init__(
+        self,
+        title,
+        description="",
+        task_id=None,
+        is_completed=False,
+        created_at=None
+    ):
         super().__init__(title, description)
+
         self.id = task_id
         self.is_completed = bool(is_completed)
         self.created_at = created_at

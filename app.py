@@ -26,6 +26,7 @@ def get_tasks():
 
     except Exception:
         app.logger.exception("Gagal mengambil tugas")
+
         return jsonify({
             "success": False,
             "message": "Terjadi kesalahan pada server"
@@ -44,8 +45,17 @@ def add_task():
                 "message": "Format JSON tidak valid"
             }), 400
 
-        title = data.get("title", "").strip()
-        description = data.get("description", "").strip()
+        title = data.get("title", "")
+        description = data.get("description", "")
+
+        if not isinstance(title, str) or not isinstance(description, str):
+            return jsonify({
+                "success": False,
+                "message": "Judul dan deskripsi harus berupa teks"
+            }), 400
+
+        title = title.strip()
+        description = description.strip()
 
         if not title:
             return jsonify({
@@ -64,6 +74,7 @@ def add_task():
 
     except Exception:
         app.logger.exception("Gagal menambahkan tugas")
+
         return jsonify({
             "success": False,
             "message": "Terjadi kesalahan pada server"
@@ -82,8 +93,17 @@ def update_task(task_id):
                 "message": "Format JSON tidak valid"
             }), 400
 
-        title = data.get("title", "").strip()
-        description = data.get("description", "").strip()
+        title = data.get("title", "")
+        description = data.get("description", "")
+
+        if not isinstance(title, str) or not isinstance(description, str):
+            return jsonify({
+                "success": False,
+                "message": "Judul dan deskripsi harus berupa teks"
+            }), 400
+
+        title = title.strip()
+        description = description.strip()
 
         if not title:
             return jsonify({
@@ -111,13 +131,14 @@ def update_task(task_id):
 
     except Exception:
         app.logger.exception("Gagal mengedit tugas")
+
         return jsonify({
             "success": False,
             "message": "Terjadi kesalahan pada server"
         }), 500
 
 
-# PATCH: Mengubah status selesai
+# PATCH: Mengubah status tugas
 @app.route("/api/tasks/<int:task_id>/complete", methods=["PATCH"])
 def complete_task(task_id):
     try:
@@ -152,6 +173,7 @@ def complete_task(task_id):
 
     except Exception:
         app.logger.exception("Gagal mengubah status")
+
         return jsonify({
             "success": False,
             "message": "Terjadi kesalahan pada server"
@@ -177,6 +199,7 @@ def delete_task(task_id):
 
     except Exception:
         app.logger.exception("Gagal menghapus tugas")
+
         return jsonify({
             "success": False,
             "message": "Terjadi kesalahan pada server"
@@ -184,4 +207,8 @@ def delete_task(task_id):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=True
+    )

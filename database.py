@@ -1,6 +1,7 @@
 
 import sqlite3
 import os
+from contextlib import contextmanager
 from models import Task
 
 
@@ -17,27 +18,31 @@ class TaskRepository:
             exist_ok=True
         )
 
+    @contextmanager
     def get_connection(self):
         connection = sqlite3.connect(self.__db_path)
         connection.row_factory = sqlite3.Row
-        return connection
 
+        try:
+            yield connection
+            connection.commit()
+        except sqlite3.Error:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
 
     def initialize_database(self):
-        try:
-            with self.get_connection() as conn:
-                conn.execute("""
-                    CREATE TABLE IF NOT EXISTS tasks (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        title TEXT NOT NULL,
-                        description TEXT DEFAULT '',
-                        is_completed INTEGER DEFAULT 0,
-                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                    )
-                """)
-        except sqlite3.Error as error:
-            print("Database error:", error)
-            raise
+        with self.get_connection() as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS tasks (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    title TEXT NOT NULL,
+                    description TEXT DEFAULT '',
+                    is_completed INTEGER DEFAULT 0,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
 
     def get_all_tasks(self):
         with self.get_connection() as conn:
@@ -77,27 +82,39 @@ class TaskRepository:
     def add_task(self, title, description):
         with self.get_connection() as conn:
             cursor = conn.execute(
-                "INSERT INTO tasks (title, description) VALUES (?, ?)",
+                """
+                INSERT INTO tasks (title, description)
+                VALUES (?, ?)
+                """,
                 (title, description)
             )
+
             return cursor.lastrowid
 
     def update_task(self, task_id, title, description):
         with self.get_connection() as conn:
             cursor = conn.execute(
-                """UPDATE tasks
-                   SET title = ?, description = ?
-                   WHERE id = ?""",
+                """
+                UPDATE tasks
+                SET title = ?, description = ?
+                WHERE id = ?
+                """,
                 (title, description, task_id)
             )
+
             return cursor.rowcount > 0
 
     def complete_task(self, task_id, status):
         with self.get_connection() as conn:
             cursor = conn.execute(
-                "UPDATE tasks SET is_completed = ? WHERE id = ?",
+                """
+                UPDATE tasks
+                SET is_completed = ?
+                WHERE id = ?
+                """,
                 (int(status), task_id)
             )
+
             return cursor.rowcount > 0
 
     def delete_task(self, task_id):
@@ -106,4 +123,5 @@ class TaskRepository:
                 "DELETE FROM tasks WHERE id = ?",
                 (task_id,)
             )
+
             return cursor.rowcount > 0
