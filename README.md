@@ -78,3 +78,24 @@ docker ps
 ## Repository GitHub
 
 https://github.com/lulumiratulazizah24/TASKTODOLIST
+
+## Struktur Proyek
+
+- `app.py` - Menangani Flask dan REST API.
+- `database.py` - Mengelola koneksi dan operasi database SQLite.
+- `models.py` - Menyimpan model dan class Task.
+- `templates/` - Menyimpan halaman HTML.
+- `static/` - Menyimpan file CSS dan JavaScript.
+- `Dockerfile` - Konfigurasi container Docker.
+
+## Penanganan Error API
+
+API menggunakan kode status HTTP berikut:
+
+- `200` - Permintaan berhasil.
+- `201` - Data berhasil dibuat.
+- `400` - Data yang dikirim tidak valid.
+- `404` - Data task tidak ditemukan.
+- `500` - Terjadi kesalahan pada server.
+
+API mengirimkan respons dalam format JSON.
