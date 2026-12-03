@@ -99,3 +99,10 @@ API menggunakan kode status HTTP berikut:
 - `500` - Terjadi kesalahan pada server.
 
 API mengirimkan respons dalam format JSON.
+
+## Docker Deployment
+
+Build Docker image:
+
+```bash
+docker build -t tasktodolist .
